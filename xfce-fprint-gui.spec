@@ -5,10 +5,13 @@ Summary:        GTK3 fingerprint enrolment frontend for fprintd (xfprint)
 
 License:        MIT
 URL:            https://github.com/tonythomas01/xfce-fprint-gui
-Source0:        https://github.com/tonythomas01/xfce-fprint-gui/archive/refs/tags/v%{version}.tar.gz
+# Source tarball is created from the repo checkout by .copr/Makefile
+# (upstream: https://github.com/tonythomas01/xfce-fprint-gui/archive/refs/tags/v%{version}.tar.gz)
+Source0:        %{name}-%{version}.tar.gz
 
 BuildArch:      noarch
 
+BuildRequires:  desktop-file-utils
 Requires:       python3
 Requires:       python3-gobject
 Requires:       gtk3
@@ -40,9 +43,11 @@ user, enrol a finger with live progress, and delete enrolments.
 install -Dm755 xfprint/xfprint.py %{buildroot}%{_bindir}/xfprint
 install -Dm644 xfce-fprint.desktop %{buildroot}%{_datadir}/applications/xfprint.desktop
 install -Dm644 xfprint.svg %{buildroot}%{_datadir}/icons/hicolor/scalable/apps/xfprint.svg
-install -Dm644 LICENSE %{buildroot}%{_datadir}/licenses/%{name}/LICENSE
-install -Dm644 README.md %{buildroot}%{_datadir}/doc/%{name}/README.md
-install -Dm644 CHANGELOG.md %{buildroot}%{_datadir}/doc/%{name}/CHANGELOG.md
+
+
+%check
+desktop-file-validate %{buildroot}%{_datadir}/applications/xfprint.desktop
+python3 -m py_compile xfprint/xfprint.py
 
 
 %files
