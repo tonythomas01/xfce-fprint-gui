@@ -1,0 +1,97 @@
+# xfprint
+
+A small GTK3 frontend for [`fprintd`](https://fprint.freedesktop.org/), the
+Linux fingerprint authentication daemon.
+
+GNOME and KDE Plasma ship fingerprint enrolment panels in their settings apps.
+Xfce, i3, Openbox and most other lightweight desktops do not. `xfprint` fills
+that gap: it talks to the same `fprintd` D-Bus API those panels use, so it works
+with any sensor supported by your installed `libfprint` (including TOD drivers
+such as the Broadcom ControlVault 3 driver).
+
+![Screenshot of the Fingerprint window](screenshot.png)
+
+## Features
+
+- Lists available fingerprint devices
+- Shows which fingers are enrolled for the current user and lets you delete them
+- Enrols a finger with live progress and status feedback
+- `--list` mode for scripting / quick checks
+
+## Requirements
+
+- Python 3
+- `python3-gobject` (PyGObject)
+- `python3-gobject-base` (GLib/Gio typelib)
+- GTK 3
+- `fprintd` running and accessible over the system bus
+
+On Fedora:
+
+```bash
+sudo dnf install fprintd python3-gobject gtk3
+```
+
+## Run
+
+```bash
+./xfprint/xfprint.py
+```
+
+or from a terminal, to just see the state:
+
+```bash
+./xfprint/xfprint.py --list
+```
+
+## Install
+
+Copy the script onto your `$PATH` and the desktop entry into your applications
+directory:
+
+```bash
+install -Dm755 xfprint/xfprint.py ~/.local/bin/xfprint
+install -Dm644 xfce-fprint.desktop ~/.local/share/applications/xfce-fprint.desktop
+```
+
+It should then appear in your application menu as **Fingerprint**.
+
+To make it available system-wide:
+
+```bash
+sudo install -Dm755 xfprint/xfprint.py /usr/local/bin/xfprint
+sudo install -Dm644 xfce-fprint.desktop /usr/local/share/applications/xfce-fprint.desktop
+```
+
+## How it works
+
+`xfprint` is a thin wrapper around the `net.reactivated.Fprint` D-Bus service:
+
+- `Manager.GetDevices` — enumerate devices
+- `Device.ListEnrolledFingers` — list enrolled fingers
+- `Device.Claim` / `Device.Release` — take and give back the sensor
+- `Device.EnrollStart` / `EnrollStop` — start/stop enrolment
+- `Device.EnrollStatus` signal — progress and completion
+- `Device.DeleteEnrolledFinger` — remove an enrolment
+
+It does not require root for normal operation; `fprintd` handles privilege
+separation through polkit.
+
+> **Note:** `fprintd` only allows one client to hold a claimed device at a
+> time. If a previous client (or an interrupted session) left the device
+> claimed, `xfprint` reports the sensor as busy — `sudo systemctl restart
+> fprintd` clears it.
+
+## Status
+
+Early-stage but functional. Tested on Fedora 45 (Xfce 4.20) with a Broadcom
+BCM58200 ControlVault 3 sensor using the `libfprint-tod` Broadcom driver.
+
+On that particular driver, standalone verification occasionally reports a
+spurious `verify-no-match` when the driver fails to deliver its match result
+before completion (a timing quirk in the proprietary driver). A retry usually
+succeeds.
+
+## Licence
+
+MIT

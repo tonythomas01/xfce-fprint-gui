@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Fingerprint
+Comment=Enrol and manage fingerprint sensors (fprintd)
+Exec=xfprint
+Icon=fingerprint
+Terminal=false
+Categories=Settings;
+Keywords=fingerprint;fprintd;biometric;enroll;
+StartupNotify=true
