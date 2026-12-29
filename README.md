@@ -1,15 +1,15 @@
-# xfprint
+# xfce-fprint-gui
 
 A small GTK3 frontend for [`fprintd`](https://fprint.freedesktop.org/), the
-Linux fingerprint authentication daemon.
+Linux fingerprint authentication daemon. The installed command is `xfprint`.
 
 GNOME and KDE Plasma ship fingerprint enrolment panels in their settings apps.
-Xfce, i3, Openbox and most other lightweight desktops do not. `xfprint` fills
-that gap: it talks to the same `fprintd` D-Bus API those panels use, so it works
-with any sensor supported by your installed `libfprint` (including TOD drivers
-such as the Broadcom ControlVault 3 driver).
+Xfce, i3, Openbox and most other lightweight desktops do not. `xfce-fprint-gui`
+fills that gap: it talks to the same `fprintd` D-Bus API those panels use, so it
+works with any sensor supported by your installed `libfprint` (including TOD
+drivers such as the Broadcom ControlVault 3 driver).
 
-![Screenshot of the Fingerprint window](screenshot.png)
+![Screenshot of the xfprint window](screenshot.png)
 
 ## Features
 
@@ -54,7 +54,7 @@ install -Dm755 xfprint/xfprint.py ~/.local/bin/xfprint
 install -Dm644 xfce-fprint.desktop ~/.local/share/applications/xfce-fprint.desktop
 ```
 
-It should then appear in your application menu as **Fingerprint**.
+It should then appear in your application menu as **xfprint**.
 
 To make it available system-wide:
 

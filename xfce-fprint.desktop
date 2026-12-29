@@ -1,7 +1,7 @@
 [Desktop Entry]
 Type=Application
-Name=Fingerprint
-Comment=Enrol and manage fingerprint sensors (fprintd)
+Name=xfprint
+Comment=Fingerprint enrolment and management (fprintd)
 Exec=xfprint
 Icon=fingerprint
 Terminal=false

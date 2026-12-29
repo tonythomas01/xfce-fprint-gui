@@ -24,8 +24,8 @@ MANAGER_PATH = "/net/reactivated/Fprint/Manager"
 MANAGER_IFACE = "net.reactivated.Fprint.Manager"
 DEVICE_IFACE = "net.reactivated.Fprint.Device"
 
-APP_ID = "io.github.xfprint"
-APP_TITLE = "Fingerprint"
+APP_ID = "io.github.tonythomas01.XfceFprintGui"
+APP_TITLE = "xfprint"
 
 FINGERS = [
     ("right-index-finger", "Right index"),
@@ -104,15 +104,6 @@ class FprintClient:
             None,
         )
 
-    def delete_all(self, path, user):
-        self.device(path).call_sync(
-            "DeleteEnrolledFingers",
-            GLib.Variant("(s)", (user,)),
-            Gio.DBusCallFlags.NONE,
-            -1,
-            None,
-        )
-
 
 class FprintWindow(Gtk.ApplicationWindow):
     def __init__(self, app, client):
@@ -138,7 +129,7 @@ class FprintWindow(Gtk.ApplicationWindow):
         self.add(box)
 
         header = Gtk.Label()
-        header.set_markup("<big><b>Fingerprints</b></big>")
+        header.set_markup("<big><b>xfprint</b></big>")
         header.set_halign(Gtk.Align.START)
         box.pack_start(header, False, False, 0)
 
@@ -235,7 +226,7 @@ class FprintWindow(Gtk.ApplicationWindow):
         try:
             fingers = self.client.enrolled(self.current_path, self.user)
         except GLib.Error as e:
-            if "NoEnrolledPrints" in e.message:
+            if _no_prints_error(e):
                 fingers = []
             else:
                 self.status.set_text(f"Could not list fingers: {e.message}")
@@ -354,6 +345,7 @@ class FprintWindow(Gtk.ApplicationWindow):
             else:
                 self.progress.set_fraction(0.0)
                 self.status.set_text(f"Enrol failed: {result}")
+            self._disconnect_enroll()
             self._release_claim()
             self._refresh_enrolled()
         else:
@@ -379,6 +371,7 @@ class FprintWindow(Gtk.ApplicationWindow):
             )
         except GLib.Error:
             pass
+        self._disconnect_enroll()
         self._release_claim()
         self.enrolling = False
         self.enroll_btn.set_sensitive(True)
@@ -387,6 +380,15 @@ class FprintWindow(Gtk.ApplicationWindow):
         self.progress.set_fraction(0.0)
         self.progress.set_text("")
         self.status.set_text("Enrolment cancelled.")
+
+    def _disconnect_enroll(self):
+        if self._enroll_dev is not None and self._enroll_sub:
+            try:
+                self._enroll_dev.disconnect(self._enroll_sub)
+            except Exception:
+                pass
+        self._enroll_dev = None
+        self._enroll_sub = 0
 
     def _release_claim(self):
         if not self.current_path:
@@ -420,6 +422,17 @@ def pretty_finger(finger):
     return finger.replace("-", " ").capitalize()
 
 
+def _no_prints_error(err):
+    """True when an fprintd error just means 'nothing enrolled'.
+
+    fprintd raises NoEnrolledPrints when the user has no templates; some TOD
+    drivers (e.g. the proprietary Broadcom one) instead report a successful
+    empty list with a protocol error string, so match both.
+    """
+    msg = err.message
+    return "NoEnrolledPrints" in msg or "failed to provide a list of prints" in msg
+
+
 def cli_list(client):
     devs = client.devices()
     if not devs:
@@ -431,7 +444,7 @@ def cli_list(client):
         try:
             fingers = client.enrolled(path, user)
         except GLib.Error as e:
-            if "NoEnrolledPrints" in e.message:
+            if _no_prints_error(e):
                 print("  no fingers enrolled")
                 continue
             print(f"  could not list fingers: {e.message}")
