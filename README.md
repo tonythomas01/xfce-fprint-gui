@@ -11,6 +11,12 @@ drivers such as the Broadcom ControlVault 3 driver).
 
 ![Screenshot of the xfprint window](screenshot.png)
 
+![Animated demo: enrolling a finger](demo.gif)
+
+*(The demo GIF replays the enrolment UI with a simulated status stream — see
+`demo-driver.py` — so no physical touch is needed to record it. The real app
+gets the same status events from `fprintd`.)*
+
 ## Features
 
 - Lists available fingerprint devices
