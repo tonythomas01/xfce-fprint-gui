@@ -26,7 +26,7 @@ DEVICE_IFACE = "net.reactivated.Fprint.Device"
 
 APP_ID = "io.github.tonythomas01.XfceFprintGui"
 APP_TITLE = "xfprint"
-__version__ = "0.1.1"
+__version__ = "0.1.2"
 
 FINGERS = [
     ("right-index-finger", "Right index"),

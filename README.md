@@ -121,7 +121,7 @@ authentication to work. Password login remains available as the fallback.
 Early-stage but functional. Tested on Fedora 45 (Xfce 4.20) with a Broadcom
 BCM58200 ControlVault 3 sensor using the `libfprint-tod` Broadcom driver.
 
-Current version: `0.1.1` — see [CHANGELOG.md](CHANGELOG.md) for what changed.
+Current version: `0.1.2` — see [CHANGELOG.md](CHANGELOG.md) for what changed.
 Check it with `xfprint --version`.
 
 On that particular driver, standalone verification occasionally reports a
