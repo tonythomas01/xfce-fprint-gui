@@ -46,21 +46,34 @@ or from a terminal, to just see the state:
 
 ## Install
 
-Copy the script onto your `$PATH` and the desktop entry into your applications
-directory:
+For the current user (no root needed):
+
+```bash
+make install-user
+```
+
+System-wide:
+
+```bash
+sudo make install
+```
+
+(`make install` honours `PREFIX` and `DESTDIR`, so it can also be used for
+packaging.)
+
+Either way, it appears in your application menu as **xfprint** with its own
+icon. To remove it again:
+
+```bash
+sudo make uninstall
+```
+
+### Manual install (without make)
 
 ```bash
 install -Dm755 xfprint/xfprint.py ~/.local/bin/xfprint
-install -Dm644 xfce-fprint.desktop ~/.local/share/applications/xfce-fprint.desktop
-```
-
-It should then appear in your application menu as **xfprint**.
-
-To make it available system-wide:
-
-```bash
-sudo install -Dm755 xfprint/xfprint.py /usr/local/bin/xfprint
-sudo install -Dm644 xfce-fprint.desktop /usr/local/share/applications/xfce-fprint.desktop
+install -Dm644 xfce-fprint.desktop ~/.local/share/applications/xfprint.desktop
+install -Dm644 xfprint.svg ~/.local/share/icons/hicolor/scalable/apps/xfprint.svg
 ```
 
 ## How it works
@@ -87,7 +100,7 @@ separation through polkit.
 Early-stage but functional. Tested on Fedora 45 (Xfce 4.20) with a Broadcom
 BCM58200 ControlVault 3 sensor using the `libfprint-tod` Broadcom driver.
 
-Current version: `0.1.0` — see [CHANGELOG.md](CHANGELOG.md) for what changed.
+Current version: `0.1.1` — see [CHANGELOG.md](CHANGELOG.md) for what changed.
 Check it with `xfprint --version`.
 
 On that particular driver, standalone verification occasionally reports a
