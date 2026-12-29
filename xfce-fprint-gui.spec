@@ -5,7 +5,7 @@ Summary:        GTK3 fingerprint enrolment frontend for fprintd (xfprint)
 
 License:        MIT
 URL:            https://github.com/tonythomas01/xfce-fprint-gui
-Source0:        %{url}/archive/refs/tags/v%{version}.tar.gz
+Source0:        https://github.com/tonythomas01/xfce-fprint-gui/archive/refs/tags/v%{version}.tar.gz
 
 BuildArch:      noarch
 
