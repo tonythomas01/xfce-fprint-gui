@@ -26,6 +26,7 @@ DEVICE_IFACE = "net.reactivated.Fprint.Device"
 
 APP_ID = "io.github.tonythomas01.XfceFprintGui"
 APP_TITLE = "xfprint"
+__version__ = "0.1.0"
 
 FINGERS = [
     ("right-index-finger", "Right index"),
@@ -459,6 +460,7 @@ def cli_list(client):
 def main():
     parser = argparse.ArgumentParser(description="Fingerprint enrolment for fprintd")
     parser.add_argument("--list", action="store_true", help="list devices and fingers, then exit")
+    parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     args = parser.parse_args()
 
     client = FprintClient()

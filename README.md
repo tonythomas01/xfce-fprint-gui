@@ -87,6 +87,9 @@ separation through polkit.
 Early-stage but functional. Tested on Fedora 45 (Xfce 4.20) with a Broadcom
 BCM58200 ControlVault 3 sensor using the `libfprint-tod` Broadcom driver.
 
+Current version: `0.1.0` — see [CHANGELOG.md](CHANGELOG.md) for what changed.
+Check it with `xfprint --version`.
+
 On that particular driver, standalone verification occasionally reports a
 spurious `verify-no-match` when the driver fails to deliver its match result
 before completion (a timing quirk in the proprietary driver). A retry usually
