@@ -95,6 +95,21 @@ separation through polkit.
 > claimed, `xfprint` reports the sensor as busy — `sudo systemctl restart
 > fprintd` clears it.
 
+## What it enables
+
+Enrolling a finger with `xfprint` makes fingerprint authentication available
+wherever PAM touches `system-auth` on Fedora:
+
+- **Lock screen / login** (verified with `xfce4-screensaver` on Xfce 4.20)
+- **`sudo`** (PAM grants via `pam_fprintd`; confirmed in the audit log)
+- **polkit prompts** and TTY login, which also go through `system-auth`
+
+`xfprint` itself only manages enrolment templates — it does not need to run for
+authentication to work. Password login remains available as the fallback.
+
+> If a service's PAM file does not reference `system-auth` (e.g. a custom
+> greeter), add `auth sufficient pam_fprintd.so` to it.
+
 ## Status
 
 Early-stage but functional. Tested on Fedora 45 (Xfce 4.20) with a Broadcom
