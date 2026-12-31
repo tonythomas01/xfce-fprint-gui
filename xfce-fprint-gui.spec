@@ -6,12 +6,13 @@ Summary:        GTK3 fingerprint enrolment frontend for fprintd (xfprint)
 License:        MIT
 URL:            https://github.com/tonythomas01/xfce-fprint-gui
 # Source tarball is created from the repo checkout by .copr/Makefile
-# (upstream: https://github.com/tonythomas01/xfce-fprint-gui/archive/refs/tags/v%{version}.tar.gz)
+# (upstream: https://github.com/tonythomas01/xfce-fprint-gui/archive/refs/tags/v0.1.2.tar.gz)
 Source0:        %{name}-%{version}.tar.gz
 
 BuildArch:      noarch
 
 BuildRequires:  desktop-file-utils
+BuildRequires:  python3
 Requires:       python3
 Requires:       python3-gobject
 Requires:       gtk3
